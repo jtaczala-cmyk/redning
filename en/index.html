@@ -86,10 +86,11 @@ a{color:var(--teal)}
 #stage{position:relative;flex:1 1 0;min-height:0;display:grid;place-items:center;touch-action:none}
 #cv{display:block;border-radius:14px;background:#0b0a09 center bottom/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.55);touch-action:none}
 #lives{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:4px;pointer-events:none}
-#banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
-#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#banner b{display:block;font:600 34px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 22px rgba(45,212,191,.45)}
-#banner small{display:block;margin-top:8px;font:500 13px/1 var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--teal2);text-shadow:0 1px 8px #000}
+/* wave / life callouts: compact pill at the top edge of the playfield, see-through, never in the middle */
+#banner{position:absolute;left:50%;top:13%;transform:translate(-50%,-4px);max-width:calc(100% - 24px);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;background:rgba(5,4,10,.45);border-radius:12px;padding:5px 14px 6px}
+#banner.show{opacity:.92;transform:translate(-50%,0)}
+#banner b{display:block;font:600 20px/1.05 var(--disp);overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 22px rgba(45,212,191,.45)}
+#banner small{display:block;margin-top:4px;font:500 10px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);text-shadow:0 1px 8px #000}
 #toast{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);max-width:calc(100% - 16px);font-size:13px;line-height:1.35;color:var(--ink);background:rgba(18,17,15,.94);border:1px solid rgba(45,212,191,.5);padding:7px 12px;border-radius:12px;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;z-index:3}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* touch controls */
@@ -273,7 +274,7 @@ a{color:var(--teal)}
 #chef[data-lv="4"] .glorp ellipse{fill:#f97316}
 @keyframes glShake{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.glorp{animation:none}}
-#banner small{white-space:normal;width:min(300px,86vw);margin-left:auto;margin-right:auto;line-height:1.35;letter-spacing:.18em}
+#banner small{white-space:normal;width:min(280px,80vw);margin-left:auto;margin-right:auto;line-height:1.3;letter-spacing:.14em}
 
 #cv{background:#05040a;border-radius:14px}
 #pulseBtn{position:fixed;left:0;top:0;z-index:4;width:var(--bs,64px);height:var(--bs,64px);border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff6b75,#c3121e 60%,#7a0a12);border:2px solid #ff9aa1;color:#fff;font:600 11px/1.05 var(--disp);letter-spacing:.08em;box-shadow:0 0 18px rgba(255,60,80,.55);touch-action:none;display:grid;place-items:center}
@@ -281,7 +282,7 @@ a{color:var(--teal)}
 #pulseBtn:active{filter:brightness(.8)}
 #pulseBtn[disabled]{opacity:.35;box-shadow:none}
 #sai{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-#hint2{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:500 12px/1.3 var(--disp);letter-spacing:.18em;text-transform:uppercase;color:var(--teal2);pointer-events:none;text-shadow:0 0 8px #000;transition:opacity .4s;opacity:0}
+#hint2{position:absolute;left:10px;right:calc(var(--bs,64px) + 18px);bottom:16px;text-align:center;font:500 12px/1.3 var(--disp);letter-spacing:.18em;text-transform:uppercase;color:var(--teal2);pointer-events:none;text-shadow:0 0 8px #000;transition:opacity .4s;opacity:0}
 .wm2{font:600 54px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:6px 0 2px;text-align:center;text-shadow:0 0 6px #2dd4bf,0 0 18px #2dd4bf,0 0 34px rgba(225,29,42,.8)}
 .tsub2{text-align:center;font:500 12px/1 var(--disp);letter-spacing:.34em;text-transform:uppercase;color:var(--teal2);margin:0 0 10px}
 #heroCv{display:block;width:100%;height:120px;border-radius:12px;background:#05040a;margin-bottom:6px}
@@ -329,7 +330,7 @@ a{color:var(--teal)}
     <i id="sai"></i><div id="introTap" hidden></div><button id="skipBtn" hidden data-t="skip">Skip</button><div id="hint2" data-t="dragHint">Drag your finger: up/down and sideways · fires while you hold</div>
   </section>
   <p id="kbd" class="auto"></p>
-  <footer id="foot"><span data-t="free">Made with passion – free for everyone</span> · <a class="privl" href="/redning/personvern/" data-t="privacy">Privacy</a> · <a class="licl" href="/redning/lisenser/" data-t="licences">Licences</a></footer>
+  <footer id="foot">© 2026 Stop60 · <span data-t="free">Made with passion – free for everyone</span> · <a class="privl" href="/redning/personvern/" data-t="privacy">Privacy</a> · <a class="licl" href="/redning/lisenser/" data-t="licences">Licences</a></footer>
 </div>
 
 <div class="ov" id="menu" hidden><div class="card">
@@ -341,7 +342,7 @@ a{color:var(--teal)}
     <div class="col"><button class="btn tl" id="mShare"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="share">Share the game</span></button><button class="btn" id="mLb" data-t="lb">Leaderboard</button><button class="btn" id="mRules" data-t="howTo">How to play</button></div></div>
   <button class="btn" id="mIntro" data-t="introBtn">▶ Intro</button>
   <div style="display:flex;gap:8px"><button class="btn" id="mTilt" style="flex:1">Tilt</button><button class="btn" id="mCal" data-t="calib" hidden>Calibrate</button></div><p id="tiltMsg" style="text-align:center;color:#fbbf24;font-size:13px;margin:4px 0" hidden></p>
-  <p class="mfoot2"><span data-t="free">Made with passion – free for everyone</span> · <a class="privl" href="/redning/personvern/" data-t="privacy">Privacy</a> · <a class="licl" href="/redning/lisenser/" data-t="licences">Licences</a></p>
+  <p class="mfoot2">© 2026 Stop60 · <span data-t="free">Made with passion – free for everyone</span> · <a class="privl" href="/redning/personvern/" data-t="privacy">Privacy</a> · <a class="licl" href="/redning/lisenser/" data-t="licences">Licences</a></p>
 </div></div>
 
 <div class="ov" id="rules" hidden><div class="card rul" id="rulesCard"></div></div>
@@ -503,7 +504,7 @@ function say(h) { h.say = pick('quips'); h.sayT = g.t; }   // rescued human: sho
 function startWave() {
   g.wave++; g.waveKills = 0; g.spawnLeft = E(g.wave); g.spawnT = 1.2; g.state = 'play'; g.stateT = 0;
   if (g.humans.length === 0 && g.wave % 4 === 1) { for (var i = 0; i < 10; i++) addHuman(i * WW / 10 + rng() * 150); g.planetLost = false; toast(t('planetBack')); }
-  var bn = function () { banner(t('waveBanner', { w: g.wave }), g.wave === 1 ? t('w1') : t('ready'), g.wave === 1 ? 2.6 : 1.8); };
+  var bn = function () { banner(t('waveBanner', { w: g.wave }), g.wave === 1 ? t('w1') : t('ready'), g.wave === 1 ? 2.0 : 1.6); };
   if (g.wave > 1 && g.wave % 5 === 1 && typeof chefCut === 'function') chefCut(Math.floor(g.wave / 5), bn); else bn(); hud();
 }
 function spawnAlien(kind, x, y) { var a = { k: kind, x: wrap(x), y: y, vx: (rng() < .5 ? -1 : 1) * (28 + rng() * 22 + g.wave * 2), vy: 0, st: 'warp', stT: .8, tgt: null, fireT: 1.5 + rng() * 2.5, ph: rng() * 6, hum: null };
@@ -626,11 +627,11 @@ function step(dt) {
   // ---- wave end
   if (g.state === 'play' && g.spawnLeft === 0 && g.aliens.length === 0 && g.waveKills >= E(g.wave)) {
     g.state = 'clear'; g.stateT = 3; var p = 100 * Math.min(g.wave, 5), hn = g.humans.length;
-    if (hn) addScore(hn * p); banner(t('cleared', { w: g.wave }), hn ? t('bonus', { h: hn, p: p, s: fmt(hn * p) }) : '', 2.6); sfx('clear'); track('wave-' + g.wave);
+    if (hn) addScore(hn * p); banner(t('cleared', { w: g.wave }), hn ? t('bonus', { h: hn, p: p, s: fmt(hn * p) }) : '', 2.0); sfx('clear'); track('wave-' + g.wave);
     stats.bestWave = Math.max(stats.bestWave, g.wave + 1); saveStats(); }
   if (g.state === 'clear') { g.stateT -= dt; if (g.stateT <= 0) startWave(); }
 }
-function checkPlanet() { if (g.humans.length === 0 && !g.planetLost) { g.planetLost = true; flashA = 1; shake(18); sfx('planet'); banner(t('planetLost'), t('planetSub'), 2.4);
+function checkPlanet() { if (g.humans.length === 0 && !g.planetLost) { g.planetLost = true; flashA = 1; shake(18); sfx('planet'); banner(t('planetLost'), t('planetSub'), 2.0);
   g.aliens.forEach(function (a) { if (a.k === 'grab') { if (a.tgt) a.tgt = null; a.k = 'mut'; a.st = 'chase'; } }); } }
 function gameOver() {
   g.over = true; g.state = 'over'; running = false; sfx('over'); var nb = g.score > stats.best; if (nb) stats.best = g.score; stats.bestWave = Math.max(stats.bestWave, g.wave); saveStats();
