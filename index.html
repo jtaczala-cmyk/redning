@@ -307,6 +307,7 @@ a{color:var(--teal)}
 @media (max-width:900px), (pointer:coarse){
   .qrfig, #mQr, #wQr{display:none !important}
 }
+#bnS:empty{display:none}
 </style>
 </head>
 <body>
@@ -499,11 +500,11 @@ function newGame() {
   startWave();
 }
 function addHuman(x) { g.humans.push({ x: wrap(x), y: groundY(x), vy: 0, st: 'walk', dir: rng() < .5 ? -1 : 1, ph: rng() * 6, by: null, fallFrom: 0, wave: 0 }); }
-function say(h) { h.say = pick('quips'); h.sayT = g.t; }   // rescued human: short funny line on landing (visual only)
+function say(h) { }   // rescued human: short funny line on landing (visual only)
 function startWave() {
   g.wave++; g.waveKills = 0; g.spawnLeft = E(g.wave); g.spawnT = 1.2; g.state = 'play'; g.stateT = 0;
   if (g.humans.length === 0 && g.wave % 4 === 1) { for (var i = 0; i < 10; i++) addHuman(i * WW / 10 + rng() * 150); g.planetLost = false; toast(t('planetBack')); }
-  var bn = function () { banner(t('waveBanner', { w: g.wave }), g.wave === 1 ? t('w1') : t('ready'), g.wave === 1 ? 2.0 : 1.6); };
+  var bn = function () { banner(t('waveBanner', { w: g.wave }), g.wave === 1 ? t('ready') : '', 1.6); };
   if (g.wave > 1 && g.wave % 5 === 1 && typeof chefCut === 'function') chefCut(Math.floor(g.wave / 5), bn); else bn(); hud();
 }
 function spawnAlien(kind, x, y) { var a = { k: kind, x: wrap(x), y: y, vx: (rng() < .5 ? -1 : 1) * (28 + rng() * 22 + g.wave * 2), vy: 0, st: 'warp', stT: .8, tgt: null, fireT: 1.5 + rng() * 2.5, ph: rng() * 6, hum: null };
@@ -571,7 +572,7 @@ function step(dt) {
     if ((input.fire || input.touch) && s.fireT <= 0 && g.state !== 'over') { s.fireT = .13;
       g.lastMuzzle = { dx: 16 * SHIP_S * s.face, dy: 1 * SHIP_S }; g.shots.push({ x: wrap(s.x + s.face * 16 * SHIP_S), y: s.y + 1 * SHIP_S, d: s.face, len: 8, life: .42 }); sfx('shoot'); }
     if (Math.abs(s.vx) > 30 || ix) trail(s);
-    if (s.carry) { var c = s.carry; c.x = s.x; c.y = s.y + 14 * SHIP_S; if (c.y >= groundY(c.x) - 2) { c.st = 'walk'; c.y = groundY(c.x); s.carry = null; if (!c.np) { g.saved++; addScore(500, c.x, c.y - 20, t('landed')); say(c); } c.np = false; sfx('save'); burst(c.x, c.y, 16, '#a3e635', 80, .6); } }
+    if (s.carry) { var c = s.carry; c.x = s.x; c.y = s.y + 14 * SHIP_S; if (c.y >= groundY(c.x) - 2) { c.st = 'walk'; c.y = groundY(c.x); s.carry = null; if (!c.np) { g.saved++; addScore(500, c.x, c.y - 20); say(c); } c.np = false; sfx('save'); burst(c.x, c.y, 16, '#a3e635', 80, .6); } }
   }
   g.camX = wrap(s.x - s.off);
   // ---- shots
@@ -618,15 +619,15 @@ function step(dt) {
   for (i = g.humans.length - 1; i >= 0; i--) { h = g.humans[i]; if (!h) continue; h.ph += dt;
     if (h.st === 'walk') { if (rng() < dt * .3) h.dir = -h.dir; h.x = wrap(h.x + h.dir * 6 * dt); h.y = groundY(h.x); }
     else if (h.st === 'fall') { h.vy += 70 * dt; h.y += h.vy * dt;
-      if (!s.dead && !s.carry && Math.abs(dxw(s.x, h.x)) < 16 * SHIP_S && Math.abs(s.y + 8 * SHIP_S - h.y) < 16 * SHIP_S) { h.st = 'caught'; s.carry = h; h.claimed = null; if (!h.np) addScore(500, h.x, h.y - 16, t('caught')); sfx('catch'); }
+      if (!s.dead && !s.carry && Math.abs(dxw(s.x, h.x)) < 16 * SHIP_S && Math.abs(s.y + 8 * SHIP_S - h.y) < 16 * SHIP_S) { h.st = 'caught'; s.carry = h; h.claimed = null; if (!h.np) addScore(500, h.x, h.y - 16); sfx('catch'); }
       else if (h.y >= groundY(h.x)) { h.y = groundY(h.x); h.claimed = null;
         if (h.y - h.fallFrom > 150) { g.humans.splice(i, 1); burst(h.x, h.y, 20, '#fb923c', 90, .7); sfx('splat'); checkPlanet(); }
-        else { h.st = 'walk'; if (!h.np) { g.saved++; addScore(250, h.x, h.y - 18, t('safe')); say(h); } h.np = false; } } }
+        else { h.st = 'walk'; if (!h.np) { g.saved++; addScore(250, h.x, h.y - 18); say(h); } h.np = false; } } }
   }
   // ---- wave end
   if (g.state === 'play' && g.spawnLeft === 0 && g.aliens.length === 0 && g.waveKills >= E(g.wave)) {
     g.state = 'clear'; g.stateT = 3; var p = 100 * Math.min(g.wave, 5), hn = g.humans.length;
-    if (hn) addScore(hn * p); banner(t('cleared', { w: g.wave }), hn ? t('bonus', { h: hn, p: p, s: fmt(hn * p) }) : '', 2.0); sfx('clear'); track('wave-' + g.wave);
+    if (hn) addScore(hn * p); if (hn) banner('+' + fmt(hn * p), '', 1.6); sfx('clear'); track('wave-' + g.wave);
     stats.bestWave = Math.max(stats.bestWave, g.wave + 1); saveStats(); }
   if (g.state === 'clear') { g.stateT -= dt; if (g.stateT <= 0) startWave(); }
 }
