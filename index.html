@@ -309,6 +309,20 @@ a{color:var(--teal)}
 }
 #bnS:empty{display:none}
 </style>
+<link rel="stylesheet" href="/assets/s60-start.css?v=1">
+<style>
+/* ===== Redning: round car-style START in the menu (#mNew) =====
+   Keeps the small "3 lives · 3 pulses" line inside the circle, under START. Intro, ids, handlers and GoatCounter events unchanged. */
+button#mNew.s60-start{clip-path:none!important;overflow:visible!important}
+/* tighter spacing around the disc so the rest of the menu stays visible (nothing hidden) */
+button#mNew.s60-start{margin:2px auto 4px!important}
+#menu .s60w.s60w-in{margin-bottom:6px!important}
+#menu .card{padding-bottom:8px!important}
+button#mNew.s60-start .bt{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important}
+button#mNew.s60-start .bt small{font-size:calc(var(--s60-size)*.072)!important;letter-spacing:0!important;text-transform:none!important;color:#ffe3e5!important;font-weight:700!important;line-height:1.1!important;max-width:80%;margin-top:0!important}
+@media (max-height:700px){button#mNew.s60-start{--s60-size:120px}}
+@media (orientation:landscape) and (max-height:480px){button#mNew.s60-start{--s60-size:96px}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -337,7 +351,7 @@ a{color:var(--teal)}
   <h1 class="wm2">Redning</h1><p class="tsub2" data-t="tagline">Redd menneskene</p>
   <p class="seo-lead" style="margin:12px 0 4px;line-height:1.55;font-size:0.95rem;max-width:36rem">Redning er et gratis arkadespill: gripere snapper folk fra bakken. Skyt dem, fang menneskene i lufta og sett dem trygt ned – ellers blir de mutanter. Én finger på mobil, tastatur på PC, på stop60.no.</p>
   <p id="mBest" style="text-align:center;color:var(--mut);font-size:13px"></p>
-  <button class="btn main" id="mNew"><span class="bt"><span data-t="newGame">START</span><small data-t="newGameSub">3 liv · 3 sjokkpulser</small></span></button>
+  <button class="btn main s60-start" id="mNew"><span class="bt"><span data-t="newGame">START</span><small data-t="newGameSub">3 liv · 3 sjokkpulser</small></span></button>
   <div id="mShareRow"><button type="button" class="qrfig" id="mQr"><span class="qrsvg" id="mQrSvg"></span><small data-t="qrLabel">Skann og spill</small></button>
     <div class="col"><button class="btn tl" id="mShare"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="share">Del spillet</span></button><button class="btn" id="mLb" data-t="lb">Toppliste</button><button class="btn" id="mRules" data-t="howTo">Slik spiller du</button></div></div>
   <button class="btn" id="mIntro" data-t="introBtn">▶ Intro</button>
