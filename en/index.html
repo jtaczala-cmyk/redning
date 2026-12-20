@@ -66,7 +66,7 @@ a{color:var(--teal)}
 /* header (same pattern as Ren logikk) */
 #top{position:relative;z-index:25;display:flex;align-items:center;gap:6px;min-height:48px}
 .brand{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
-.mark{width:30px;height:30px;flex:0 0 auto;display:block}
+.mark{display:none}
 .bname{display:flex;flex-direction:column;min-width:0;line-height:1}
 .bname b{font:600 19px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bname small{font:500 10px/1 var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--teal);margin-top:4px;white-space:nowrap}
@@ -309,25 +309,38 @@ a{color:var(--teal)}
   .qrfig, #mQr, #wQr{display:none !important}
 }
 #bnS:empty{display:none}
+
+/* graphics polish: start preview, round home, START fallback, mobile */
+.seo-lead{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#previewCv{display:block;width:100%;height:118px;border-radius:14px;background:#05040a;margin:6px 0 4px;box-shadow:inset 0 0 0 1px rgba(45,212,191,.28),0 8px 20px rgba(0,0,0,.35)}
+.startSub{text-align:center;margin:2px 0 6px;font:600 13px/1.2 var(--disp);letter-spacing:.08em;color:var(--teal2)}
+.s60-home{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.4);overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.s60-home img,.s60-home svg{width:44px;height:44px;display:block;border-radius:50%}
+.s60-home:active{transform:scale(.94)}
+.s60-home-end{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:10px 0 0;border-radius:14px;background:rgba(28,26,23,.82);border:1px solid rgba(255,255,255,.2);color:var(--ink);font:600 16px/1.1 var(--disp);letter-spacing:.04em;text-decoration:none;touch-action:manipulation}
+.s60-home-end img,.s60-home-end svg{width:36px;height:36px;border-radius:50%;display:block;background:#fff}
+.s60-home-end:active{transform:scale(.98)}
+button.s60-start,a.s60-start{--s60-red:#e11d2a;--s60-ring:#fff;--s60-size:clamp(112px,min(36vw,19vh),156px);position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:var(--s60-size)!important;height:var(--s60-size)!important;min-width:0!important;min-height:0!important;margin:10px auto 6px!important;padding:0!important;border:calc(var(--s60-size)*0.067) solid var(--s60-ring)!important;border-radius:50%!important;background:var(--s60-red)!important;color:#fff!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:900!important;font-size:calc(var(--s60-size)*.18)!important;line-height:1!important;letter-spacing:.08em!important;text-indent:.08em;text-transform:uppercase!important;text-shadow:none!important;box-shadow:0 8px 18px rgba(0,0,0,.28)!important;touch-action:manipulation}
+button.s60-start::after,a.s60-start::after{content:"";position:absolute;right:18%;bottom:16%;width:calc(var(--s60-size)*.075);height:calc(var(--s60-size)*.075);border-radius:50%;background:#fff;pointer-events:none}
+button.s60-start .bt{display:flex!important;flex-direction:column!important;align-items:center!important}
+button.s60-start small{display:none!important}
+@media (max-width:420px){#previewCv{height:108px}.wm2{font-size:46px}}
 </style>
 <link rel="stylesheet" href="/assets/s60-start.css?v=1">
 <style>
-/* ===== Redning: round car-style START in the menu (#mNew) =====
-   Keeps the small "3 lives · 3 pulses" line inside the circle, under START. Intro, ids, handlers and GoatCounter events unchanged. */
-button#mNew.s60-start{clip-path:none!important;overflow:visible!important}
-/* tighter spacing around the disc so the rest of the menu stays visible (nothing hidden) */
-button#mNew.s60-start{margin:2px auto 4px!important}
+/* ===== Redning: round logo START + preview + home ===== */
+button#mNew.s60-start{clip-path:none!important;overflow:visible!important;margin:8px auto 2px!important}
 #menu .s60w.s60w-in{margin-bottom:6px!important}
 #menu .card{padding-bottom:8px!important}
-button#mNew.s60-start .bt{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important}
-button#mNew.s60-start .bt small{font-size:calc(var(--s60-size)*.072)!important;letter-spacing:0!important;text-transform:none!important;color:#ffe3e5!important;font-weight:700!important;line-height:1.1!important;max-width:80%;margin-top:0!important}
-@media (max-height:700px){button#mNew.s60-start{--s60-size:120px}}
-@media (orientation:landscape) and (max-height:480px){button#mNew.s60-start{--s60-size:96px}}
+button#mNew.s60-start .bt{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+@media (max-height:700px){button#mNew.s60-start{--s60-size:120px}#previewCv{height:96px}}
+@media (orientation:landscape) and (max-height:480px){button#mNew.s60-start{--s60-size:96px}#previewCv{height:72px}}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="top">
+    <a class="s60-home" id="homeBtn" href="https://stop60.no/" aria-label="stop60.no" title="stop60.no"><img src="/assets/logo-round.svg" width="44" height="44" alt=""></a>
     <div class="brand"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#12110f" stroke="#f5f1e8" stroke-width="2"/><path d="M4 19 15 9l11 10-11-3z" fill="#2dd4bf"/><circle cx="15" cy="22" r="2.4" fill="#fde2e2"/><path d="M15 16v3" stroke="#e11d2a" stroke-width="2"/></svg>
       <div class="bname"><b>Sky Rescue</b><small>Stop60</small></div></div>
     <button class="ibtn" id="langBtn" aria-label="Language">NO</button>
@@ -350,9 +363,11 @@ button#mNew.s60-start .bt small{font-size:calc(var(--s60-size)*.072)!important;l
 
 <div class="ov" id="menu" hidden><div class="card">
   <h1 class="wm2">Sky Rescue</h1><p class="tsub2" data-t="tagline">Save the humans</p>
-  <p class="seo-lead" style="margin:12px 0 4px;line-height:1.55;font-size:0.95rem;max-width:36rem">Sky Rescue is a free arcade game: grabbers snatch people off the ground. Shoot them, catch the humans mid-air and set them down safely – or they turn into mutants. One finger on a phone, keyboard on a computer, on stop60.no.</p>
+  <canvas id="previewCv" width="320" height="118" aria-hidden="true"></canvas>
+  <p class="seo-lead">Sky Rescue is a free arcade game: grabbers snatch people off the ground. Shoot them, catch the humans mid-air and set them down safely – or they turn into mutants. One finger on a phone, keyboard on a computer, on stop60.no.</p>
   <p id="mBest" style="text-align:center;color:var(--mut);font-size:13px"></p>
-  <button class="btn main s60-start" id="mNew"><span class="bt"><span data-t="newGame">START</span><small data-t="newGameSub">3 lives · 3 shock pulses</small></span></button>
+  <button class="btn main s60-start" id="mNew"><span class="bt"><span data-t="newGame">START</span></span></button>
+  <p class="startSub" data-t="newGameSub">3 lives · 3 shock pulses</p>
   <div id="mShareRow"><button type="button" class="qrfig" id="mQr"><span class="qrsvg" id="mQrSvg"></span><small data-t="qrLabel">Scan &amp; play</small></button>
     <div class="col"><button class="btn tl" id="mShare"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="share">Share the game</span></button><button class="btn" id="mLb" data-t="lb">Leaderboard</button><button class="btn" id="mRules" data-t="howTo">How to play</button></div></div>
   <button class="btn" id="mIntro" data-t="introBtn">▶ Intro</button>
@@ -378,6 +393,7 @@ button#mNew.s60-start .bt small{font-size:calc(var(--s60-size)*.072)!important;l
   <div class="optin" id="oOpt"><label class="lbl2" for="oNick" data-t="nickLbl">Nickname</label><div class="nickrow"><input class="nick" id="oNick" type="text" maxlength="16" autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" /><button class="btn tl" id="oSend" data-t="send">Post</button></div>
     <label class="chk"><input type="checkbox" id="oChk" /><span data-t="optIn">I am 16 or older (18 or older in India) and want my nickname, score and wave shown on the online leaderboard</span></label><p class="fine"><span data-t="optFine">Nickname, score and wave become public. Don’t use your real name.</span> <a class="privl" href="/redning/personvern/" data-t="privacyMore">More about privacy</a></p><p class="lbmsg" id="oMsg"></p></div>
   <button class="btn main" id="oAgain" data-t="again">Play again</button>
+  <a class="s60-home-end" id="homeEnd" href="https://stop60.no/"><img src="/assets/logo-round.svg" width="36" height="36" alt=""><span data-home-label>stop60.no</span></a>
   <button type="button" class="btn tl" id="oScoreShare" data-t="shareScore">Share result</button>
   <div id="overShare"><button type="button" class="qrfig" id="oQr"><span class="qrsvg" id="oQrSvg"></span></button><div class="col"><small data-t="qrShare">Scan &amp; play – pass it on</small><button class="btn tl" id="oShare"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="share">Share the game</span></button><div class="row"><button class="btn" id="oLb" data-t="lb">Leaderboard</button><button class="btn" id="oMenu" data-t="toMenu">Menu</button></div></div></div>
 </div></div>
@@ -458,7 +474,7 @@ var T = {
       ['Ranking online', ['Ranking online jest tylko dla osób, które mają co najmniej 16 lat (w Indiach 18).', 'Dobrowolny i wyłączony, dopóki sam go nie zaznaczysz. Gra działa w pełni bez niego.']],
       ['Migające światła', ['Gra zawiera eksplozje i migające światła. Jeśli masz padaczkę lub jesteś wrażliwy na błyski, porozmawiaj z lekarzem przed grą i od razu zrób przerwę, jeśli poczujesz zawroty głowy lub się źle poczujesz.']]] }) },
   en: { tilt: 'Tilt control', calib: 'Calibrate', on: 'ON', off: 'OFF', tiltDenied: 'Motion sensor access denied – using touch.', tiltNone: 'No motion sensor found – using touch.', tiltCal: 'Calibrated: this angle is neutral.', privacy: 'Privacy', privacyMore: 'More about privacy', licences: 'Licences', skip: 'Skip', introBtn: '▶ Intro', i1: 'A quiet shift. The only pilot sips coffee.', i2: 'SIREN! Space chefs from planet Gluttonia!', i3: 'Recipe: “Human, Norwegian style”', i4: 'Not on my watch. The coffee can wait!', i5: 'Cosmic Chef Cup? Not today!', w1: 'Coffee still warm, and here’s an invasion', quips: ['Thanks! My boss won’t believe why I’m late.', 'I only popped out for bread!', 'Norwegian style? I’m from Leeds!', 'Next time I’m taking the bus.', 'Phew! I was nearly a stew.', 'Got any more of that coffee?', 'Mum! I flew!', 'I think I smell of dill now…', 'Thanks, hero! Five stars.', 'Can I get an autograph?'], chefK: 'Cosmic Chef Cup · round {n}', chef: ['Chef Glorp: “Where are my ingredients?!”', 'Chef Glorp: “The judges are waiting! Who keeps taking my humans?”', 'Chef Glorp: “THAT pilot again! With the coffee mug!”', 'Chef Glorp: “ARGH! Double seasoning on the next wave!”'], overChef: ['Chef Glorp: “Tonight’s dinner… pizza. Again.”', 'Chef Glorp: “Tonight’s dinner… pizza. AGAIN.”', 'Chef Glorp: “Tonight’s dinner… frozen pizza. Again.”', 'Chef Glorp: “Tonight’s dinner… pizza. Again. No pineapple.”'], qrLabel: 'Scan & play', qrShare: 'Scan & play – pass it on', shareTxt: 'Scan the code with your phone camera to open the game.', shareBtn: 'Share…', copy: 'Copy link', tagline: 'Save the humans', test: 'TEST VERSION', score: 'Score', wave: 'Wave', hi: 'Best', pulse: 'PULSE', saved: 'Saved',
-    newGame: 'START', newGameSub: '3 lives · 3 shock pulses', howTo: 'How to play', toMenu: 'Menu', lb: 'Leaderboard', share: 'Share the game', shareScore: 'Share result', shareScoreTxt: 'I scored {score} points in Sky Rescue – can you beat me? {url}', shareScoreOk: 'Copied!', free: 'Made with passion – free for everyone',
+    newGame: 'START', newGameSub: '3 lives · 3 shock pulses', homeAria: 'Back to stop60.no', homeLink: 'stop60.no', howTo: 'How to play', toMenu: 'Menu', lb: 'Leaderboard', share: 'Share the game', shareScore: 'Share result', shareScoreTxt: 'I scored {score} points in Sky Rescue – can you beat me? {url}', shareScoreOk: 'Copied!', free: 'Made with passion – free for everyone',
     paused: 'Paused', resume: 'Resume', again: 'Play again', close: 'Close', best: 'Best: {s} points · best wave: {w}', bestNone: 'No best score yet – good luck!',
     dragHint: 'Drag your finger: up/down and sideways · fires while you hold', waveBanner: 'Wave {w}', ready: 'Protect the humans!', cleared: 'Wave {w} cleared!', bonus: 'Bonus {h} × {p} = {s}',
     overTitle: 'Game over', overTxt: 'Your ship is gone – but the humans will remember you.', newBest: 'New best: {s} points!', bestIs: 'Best: {s} points',
@@ -486,6 +502,8 @@ function applyLang() { if (typeof updTilt === 'function') setTimeout(updTilt, 0)
   document.documentElement.lang = prefs.lang === 'no' ? 'nb' : prefs.lang;
   document.querySelectorAll('[data-t]').forEach(function (el) { var v = t(el.getAttribute('data-t')); if (v) el.textContent = v; });
   $('langBtn').textContent = prefs.lang.toUpperCase(); $('kbd').innerHTML = t('kbd');
+  var hb = $('homeBtn'); if (hb) { hb.setAttribute('aria-label', t('homeAria')); hb.title = t('homeAria'); }
+  var he = $('homeEnd'); if (he) { he.setAttribute('aria-label', t('homeAria')); var hs = he.querySelector('[data-home-label]'); if (hs) hs.textContent = t('homeLink'); }
   $('rulesCard').innerHTML = t('rulesHtml'); $('rClose').onclick = function () { hide('rules'); };
   var pb = gameBase(), ph = pb + { no: 'personvern/', pl: 'prywatnosc/', en: 'en/privacy/' }[prefs.lang];
   document.querySelectorAll('a.privl').forEach(function (el) { el.href = ph; }); document.querySelectorAll('a.licl').forEach(function (el) { el.href = pb + 'lisenser/'; });
@@ -587,7 +605,7 @@ function step(dt) {
     if ((input.fire || input.touch) && s.fireT <= 0 && g.state !== 'over') { s.fireT = .13;
       g.lastMuzzle = { dx: 16 * SHIP_S * s.face, dy: 1 * SHIP_S }; g.shots.push({ x: wrap(s.x + s.face * 16 * SHIP_S), y: s.y + 1 * SHIP_S, d: s.face, len: 8, life: .42 }); sfx('shoot'); }
     if (Math.abs(s.vx) > 30 || ix) trail(s);
-    if (s.carry) { var c = s.carry; c.x = s.x; c.y = s.y + 14 * SHIP_S; if (c.y >= groundY(c.x) - 2) { c.st = 'walk'; c.y = groundY(c.x); s.carry = null; if (!c.np) { g.saved++; addScore(500, c.x, c.y - 20); say(c); } c.np = false; sfx('save'); burst(c.x, c.y, 16, '#a3e635', 80, .6); } }
+    if (s.carry) { var c = s.carry; c.x = s.x; c.y = s.y + 14 * SHIP_S; if (c.y >= groundY(c.x) - 2) { c.st = 'walk'; c.y = groundY(c.x); s.carry = null; c.saveAt = g.t; if (!c.np) { g.saved++; addScore(500, c.x, c.y - 20); say(c); } c.np = false; sfx('save'); joyBurst(c.x, c.y); } }
   }
   g.camX = wrap(s.x - s.off);
   // ---- shots
@@ -634,10 +652,10 @@ function step(dt) {
   for (i = g.humans.length - 1; i >= 0; i--) { h = g.humans[i]; if (!h) continue; h.ph += dt;
     if (h.st === 'walk') { if (rng() < dt * .3) h.dir = -h.dir; h.x = wrap(h.x + h.dir * 6 * dt); h.y = groundY(h.x); }
     else if (h.st === 'fall') { h.vy += 70 * dt; h.y += h.vy * dt;
-      if (!s.dead && !s.carry && Math.abs(dxw(s.x, h.x)) < 16 * SHIP_S && Math.abs(s.y + 8 * SHIP_S - h.y) < 16 * SHIP_S) { h.st = 'caught'; s.carry = h; h.claimed = null; if (!h.np) addScore(500, h.x, h.y - 16); sfx('catch'); }
+      if (!s.dead && !s.carry && Math.abs(dxw(s.x, h.x)) < 16 * SHIP_S && Math.abs(s.y + 8 * SHIP_S - h.y) < 16 * SHIP_S) { h.st = 'caught'; s.carry = h; h.claimed = null; if (!h.np) addScore(500, h.x, h.y - 16); sfx('catch'); catchFx(h); }
       else if (h.y >= groundY(h.x)) { h.y = groundY(h.x); h.claimed = null;
-        if (h.y - h.fallFrom > 150) { g.humans.splice(i, 1); burst(h.x, h.y, 20, '#fb923c', 90, .7); sfx('splat'); checkPlanet(); }
-        else { h.st = 'walk'; if (!h.np) { g.saved++; addScore(250, h.x, h.y - 18); say(h); } h.np = false; } } }
+        if (h.y - h.fallFrom > 150) { g.humans.splice(i, 1); missFx(h.x, h.y); sfx('splat'); checkPlanet(); }
+        else { h.st = 'walk'; h.saveAt = g.t; if (!h.np) { g.saved++; addScore(250, h.x, h.y - 18); say(h); } h.np = false; joyBurst(h.x, h.y); } } }
   }
   // ---- wave end
   if (g.state === 'play' && g.spawnLeft === 0 && g.aliens.length === 0 && g.waveKills >= E(g.wave)) {
@@ -657,6 +675,16 @@ function gameOver() {
 var PN = 900, P = [], pHead = 0, POPS = [], RINGS = [], ringPulse = null, shakeA = 0, flashA = 0, hitStop = 0;
 for (var pi = 0; pi < PN; pi++) P.push({ l: 0 });
 function part(x, y, vx, vy, life, col, sz, drag) { var p = P[pHead]; pHead = (pHead + 1) % PN; p.x = x; p.y = y; p.vx = vx; p.vy = vy; p.l = p.m = life; p.c = col; p.s = sz; p.d = drag || 0; }
+function joyBurst(x, y) {
+  burst(x, y, 26, '#a3e635', 150, .85); burst(x, y, 16, '#ffe066', 110, .7); burst(x, y, 10, '#ffffff', 80, .5); ring(x, y, '#a3e635');
+  for (var i = 0; i < 7; i++) part(x, y - 6, (rng() - .5) * 50, -40 - rng() * 50, .7, i % 2 ? '#fb7185' : '#fda4af', 2.4, 1.2);
+}
+function catchFx(h) {
+  h.catchAt = g ? g.t : 0; burst(h.x, h.y, 18, '#2dd4bf', 120, .55); burst(h.x, h.y, 10, '#ffffff', 80, .4); ring(h.x, h.y, '#2dd4bf'); shake(2);
+}
+function missFx(x, y) {
+  burst(x, y, 28, '#fb923c', 120, .8); burst(x, y, 16, '#ff4d5a', 90, .7); ring(x, y, '#ff4d5a'); shake(7); flashA = Math.max(flashA, .28); pop(x, y - 10, '✕', '#ff4d5a');
+}
 function burst(x, y, n, col, sp, life, implode) { for (var i = 0; i < n; i++) { var a = rng() * 6.283, v = sp * (.25 + rng() * .9);
   if (implode) part(x + Math.cos(a) * v * .5, y + Math.sin(a) * v * .5, -Math.cos(a) * v * .6, -Math.sin(a) * v * .6, life, col, 1.6, 0);
   else part(x, y, Math.cos(a) * v, Math.sin(a) * v, life * (.5 + rng() * .7), col, 1.2 + rng() * 2.2, 1.8); } }
@@ -761,26 +789,43 @@ function drawAlien(x, y, a, tt) {
   ctx.save(); ctx.translate(x, y);
   if (a.st === 'warp') { var k = 1 - a.stT / .8; ctx.globalAlpha = k; ctx.scale(k, 2 - k); }
   if (a.k === 'grab') {
-    ctx.shadowColor = '#a3e635'; ctx.shadowBlur = 9; ctx.fillStyle = '#a3e635';
-    ctx.beginPath(); ctx.moveTo(-9, 2); ctx.lineTo(-5, -6); ctx.lineTo(5, -6); ctx.lineTo(9, 2); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(0, -6, 4, 3.4, 0, Math.PI, 0); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#d9f99d'; ctx.lineWidth = 1.4; var lg = Math.sin(a.ph * 6) * 1.5; ctx.beginPath(); ctx.moveTo(-6, 2); ctx.lineTo(-9, 8 + lg); ctx.moveTo(6, 2); ctx.lineTo(9, 8 - lg); ctx.moveTo(0, 2); ctx.lineTo(0, 7); ctx.stroke();
-    for (var i = 0; i < 3; i++) { ctx.fillStyle = (Math.floor(tt * 6) + i) % 3 ? '#14532d' : '#fff'; ctx.fillRect(-5 + i * 4, -2, 2, 2); }
-    ctx.fillStyle = '#fff'; ctx.fillRect(-3.4, -12.6, 6.8, 3.4); ctx.beginPath(); ctx.arc(-2.6, -13.4, 2.4, 0, 7); ctx.arc(0, -14.8, 2.8, 0, 7); ctx.arc(2.6, -13.4, 2.4, 0, 7); ctx.fill();   // chef's hat
+    var carrying = a.st === 'up' || a.st === 'beam';
+    var open = carrying ? .18 : .62 + Math.sin((a.ph || 0) * 5) * .1;
+    ctx.shadowColor = '#a3e635'; ctx.shadowBlur = 12;
+    ctx.fillStyle = '#84cc16'; ctx.beginPath(); ctx.ellipse(0, -1, 14, 7, 0, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(0, -5.5, 6.4, 5.2, 0, Math.PI, 0); ctx.fill();
+    ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#052e16'; ctx.beginPath(); ctx.arc(-3.6, -3.2, 1.7, 0, 7); ctx.arc(3.6, -3.2, 1.7, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillRect(-3.2, -3.8, 1.1, 1.1); ctx.fillRect(4, -3.8, 1.1, 1.1);
+    ctx.fillStyle = '#fff'; ctx.fillRect(-4.2, -13.4, 8.4, 3.6); ctx.beginPath(); ctx.arc(-3.2, -14.2, 2.6, 0, 7); ctx.arc(0, -15.8, 3.1, 0, 7); ctx.arc(3.2, -14.2, 2.6, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#14532d'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-4.2, -10); ctx.lineTo(4.2, -10); ctx.stroke();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#d9f99d'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(-7, 4); ctx.quadraticCurveTo(-13, 8, -9 - open * 7, 14); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(7, 4); ctx.quadraticCurveTo(13, 8, 9 + open * 7, 14); ctx.stroke();
+    ctx.strokeStyle = '#ecfccb'; ctx.lineWidth = 2.2;
+    var lx = -9 - open * 7, rx = 9 + open * 7;
+    ctx.beginPath(); ctx.moveTo(lx, 14); ctx.lineTo(lx - 4, 18); ctx.moveTo(lx, 14); ctx.lineTo(lx + 1, 19); ctx.moveTo(lx, 14); ctx.lineTo(lx + 4, 17); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rx, 14); ctx.lineTo(rx + 4, 18); ctx.moveTo(rx, 14); ctx.lineTo(rx - 1, 19); ctx.moveTo(rx, 14); ctx.lineTo(rx - 4, 17); ctx.stroke();
+    if (carrying) { ctx.strokeStyle = 'rgba(250,204,21,.9)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-3, 6); ctx.lineTo(-3, 16); ctx.moveTo(3, 6); ctx.lineTo(3, 16); ctx.stroke(); }
   } else {
-    var j = Math.sin(a.ph * 20) * .8; ctx.shadowColor = '#4ade80'; ctx.shadowBlur = 10; ctx.fillStyle = '#22c55e';   // mutant = a pre-seasoned human: green and grumpy
-    ctx.beginPath(); for (i = 0; i < 8; i++) { var an = i / 8 * 6.283 + a.ph * 3, r = i % 2 ? 4 : 8 + j; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); ctx.fill();
-    ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.fillRect(-3, -2, 2, 2); ctx.fillRect(1, -2, 2, 2); ctx.fillStyle = '#052e16'; ctx.fillRect(-2, 2, 4, 1.2);
-    ctx.strokeStyle = '#052e16'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(-4, -4.6); ctx.lineTo(-1, -3.2); ctx.moveTo(4, -4.6); ctx.lineTo(1, -3.2); ctx.stroke();   // angry brows
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(-5.5, -6.5, .9, .9); ctx.fillRect(4.6, 1.5, .9, .9); ctx.fillRect(-1, -7.2, .8, .8);   // seasoning flakes
+    var j = Math.sin(a.ph * 20) * .8; ctx.shadowColor = '#4ade80'; ctx.shadowBlur = 12; ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.ellipse(0, 1, 9 + j * .2, 8, 0, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0; ctx.strokeStyle = '#052e16'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-3, -1.4, 2.1, 0, 7); ctx.arc(3, -1.4, 2.1, 0, 7); ctx.fill();
+    ctx.fillStyle = '#052e16'; ctx.beginPath(); ctx.arc(-2.6, -1.2, 1.1, 0, 7); ctx.arc(3.4, -1.2, 1.1, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#052e16'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-4.4, -4.8); ctx.lineTo(-1.2, -3.2); ctx.moveTo(4.4, -4.8); ctx.lineTo(1.2, -3.2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-3, 3.4); ctx.quadraticCurveTo(0, 2.2, 3, 3.4); ctx.stroke();
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(-6, -6.2, 1.1, 1.1); ctx.fillRect(5, 2.2, 1.1, 1.1); ctx.fillRect(-1, -7.4, 1, 1);
   }
   ctx.restore();
 }
 function drawBeam(x, y0, y1, tt) {
-  var gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(250,204,21,.7)'); gr.addColorStop(1, 'rgba(163,230,53,.15)');
-  ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x - 4, y0 + 3); ctx.lineTo(x + 4, y0 + 3); ctx.lineTo(x + 13, y1 + 4); ctx.lineTo(x - 13, y1 + 4); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,200,.55)'; ctx.lineWidth = 1;
-  for (var i = 0; i < 4; i++) { var k = ((tt * 1.6 + i / 4) % 1), yy = y1 - (y1 - y0) * k, w = 4 + 9 * (1 - k); ctx.beginPath(); ctx.moveTo(x - w, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
+  var gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(250,204,21,.85)'); gr.addColorStop(1, 'rgba(163,230,53,.18)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x - 5, y0 + 4); ctx.lineTo(x + 5, y0 + 4); ctx.lineTo(x + 15, y1 + 4); ctx.lineTo(x - 15, y1 + 4); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,220,.7)'; ctx.lineWidth = 1.2;
+  for (var i = 0; i < 5; i++) { var k = ((tt * 1.8 + i / 5) % 1), yy = y1 - (y1 - y0) * k, w = 5 + 10 * (1 - k); ctx.beginPath(); ctx.moveTo(x - w, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
 }
 function drawSay(x, y, txt, age) {
   ctx.save(); ctx.font = '500 8.5px "IBM Plex Sans", sans-serif'; var words = txt.split(' '), lines = [], cur = '';
@@ -790,19 +835,59 @@ function drawSay(x, y, txt, age) {
   ctx.beginPath(); ctx.moveTo(Math.max(bx + 6, Math.min(bx + w - 6, x - 3)), by + h - .5); ctx.lineTo(x, y - 2); ctx.lineTo(Math.max(bx + 10, Math.min(bx + w - 2, x + 4)), by + h - .5); ctx.fill();
   ctx.fillStyle = '#4c1d95'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; lines.forEach(function (l, i) { ctx.fillText(l, bx + w / 2, by + 4 + i * 10.5); }); ctx.restore(); }
 function drawHuman(x, y, h, tt) {
-  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#fde2e2'; ctx.fillStyle = '#fde2e2'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
-  var panic = h.st !== 'walk', wave = panic ? Math.sin(tt * 18 + h.ph) : Math.sin(tt * 3 + h.ph);
-  if (h.st === 'fall') ctx.rotate(Math.sin(tt * 9 + h.ph) * .5);
-  ctx.shadowColor = panic ? '#ff4d5a' : '#f59e0b'; ctx.shadowBlur = 6;
-  ctx.beginPath(); ctx.arc(0, -11, 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-  ctx.beginPath(); ctx.moveTo(0, -8.5); ctx.lineTo(0, -3.5);
-  if (panic) { ctx.moveTo(0, -7.5); ctx.lineTo(-3.5, -12 + wave * 1.5); ctx.moveTo(0, -7.5); ctx.lineTo(3.5, -12 - wave * 1.5); }
-  else { ctx.moveTo(0, -7.5); ctx.lineTo(-3, -4.5); ctx.moveTo(0, -7.5); ctx.lineTo(3 + wave * 1.6, -12); }   // waving hello on the ground, flailing when taken
-  var st = h.st === 'walk' ? Math.sin(tt * 8 + h.ph) * 2 : Math.sin(tt * 16 + h.ph) * 3;
-  ctx.moveTo(0, -3.5); ctx.lineTo(-1.5 - st * .4, 0); ctx.moveTo(0, -3.5); ctx.lineTo(1.5 + st * .4, 0); ctx.stroke();
-  ctx.fillStyle = '#e11d2a'; ctx.fillRect(-1.6, -8, 3.2, 3.2);
-  if (panic && Math.floor(tt * 3) % 2 && h.st !== 'caught') { ctx.font = '600 8px Oswald, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('!', 7, -14); }
+  ctx.save(); ctx.translate(x, y);
+  var stt = h.st || 'walk', caught = stt === 'caught', panic = stt !== 'walk' && !caught;
+  var wave = panic ? Math.sin(tt * 18 + (h.ph || 0)) : Math.sin(tt * 3 + (h.ph || 0));
+  var pop = 1; if (h.catchAt && g && g.t - h.catchAt < .28) pop = 1 + .28 * (1 - (g.t - h.catchAt) / .28);
+  if (h.saveAt && g && g.t - h.saveAt < .35) pop = 1 + .22 * Math.sin((g.t - h.saveAt) / .35 * Math.PI);
+  ctx.scale(1.28 * pop, 1.28 * pop);
+  if (stt === 'fall') ctx.rotate(Math.sin(tt * 9 + (h.ph || 0)) * .42);
+  var shirts = ['#e11d2a', '#2dd4bf', '#f59e0b', '#60a5fa', '#f472b6', '#a78bfa'];
+  var hairs = ['#1c1917', '#78350f', '#fbbf24', '#44403c', '#9a3412'];
+  var skin = '#f8d7b0', shirt = shirts[Math.abs(((h.ph || 0) * 10) | 0) % shirts.length], hair = hairs[Math.abs(((h.ph || 0) * 7) | 0) % hairs.length];
+  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(0, 1.2, 5.2, 1.5, 0, 0, 7); ctx.fill();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  var step = stt === 'walk' ? Math.sin(tt * 8 + (h.ph || 0)) * 2.2 : Math.sin(tt * 16 + (h.ph || 0)) * 2.8;
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.1;
+  ctx.beginPath(); ctx.moveTo(-1.4, -4.2); ctx.lineTo(-2.1 - step * .35, .2); ctx.moveTo(1.4, -4.2); ctx.lineTo(2.1 + step * .35, .2); ctx.stroke();
+  ctx.fillStyle = shirt; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-3.5, -10.2, 7, 6.4, 2); else ctx.rect(-3.5, -10.2, 7, 6.4); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = skin; ctx.lineWidth = 2;
+  if (panic) { ctx.beginPath(); ctx.moveTo(-2.6, -8.8); ctx.lineTo(-5.2, -13.2 + wave * 1.4); ctx.moveTo(2.6, -8.8); ctx.lineTo(5.2, -13.2 - wave * 1.4); ctx.stroke(); }
+  else if (caught) { ctx.beginPath(); ctx.moveTo(-2.6, -8.6); ctx.lineTo(-4.6, -6.2); ctx.moveTo(2.6, -8.6); ctx.lineTo(4.6, -6.2); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(-2.6, -8.6); ctx.lineTo(-4.4, -5.4); ctx.moveTo(2.6, -8.6); ctx.lineTo(4.2 + wave * 1.5, -13); ctx.stroke(); }
+  ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(0, -13.2, 3.5, 0, 7); ctx.fill();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(0, -14.1, 3.55, Math.PI, 0); ctx.fill(); ctx.fillRect(-3.5, -14.2, 7, 1.5);
+  ctx.fillStyle = '#1c1917';
+  if (panic) { ctx.beginPath(); ctx.arc(-1.3, -13.1, .7, 0, 7); ctx.arc(1.3, -13.1, .7, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-1.55, -13.45, .5, .5); ctx.fillRect(1.05, -13.45, .5, .5); }
+  else { ctx.beginPath(); ctx.arc(-1.25, -13.15, .55, 0, 7); ctx.arc(1.25, -13.15, .55, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = '#9a3412'; ctx.lineWidth = 1;
+  if (panic) { ctx.beginPath(); ctx.arc(0, -11.5, 1.05, 0, 7); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(0, -12.15, 1.35, .15, Math.PI - .15); ctx.stroke(); }
+  if (caught || (!panic && h.saveAt && g && g.t - h.saveAt < 1.2)) { ctx.fillStyle = 'rgba(225,29,42,.35)'; ctx.beginPath(); ctx.arc(-2.3, -12.2, .7, 0, 7); ctx.arc(2.3, -12.2, .7, 0, 7); ctx.fill(); }
+  if (panic && Math.floor(tt * 3) % 2) { ctx.font = '700 8px Oswald, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2; ctx.strokeText('!', 6.4, -16); ctx.fillText('!', 6.4, -16); }
   ctx.restore();
+}
+
+function drawPreview(now) {
+  var c = $('previewCv'); if (!c || !$('menu') || $('menu').hidden) return;
+  var pctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 320, h = c.clientHeight || 118;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var tt = now / 1000, bg = pctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#05040a'); bg.addColorStop(1, '#1a0a12');
+  pctx.fillStyle = bg; pctx.fillRect(0, 0, w, h);
+  pctx.fillStyle = 'rgba(255,255,255,.55)'; for (var i = 0; i < 18; i++) pctx.fillRect((i * 47 + tt * 12) % w, 10 + (i * 19) % (h - 36), 1.6, 1.6);
+  var gy = h - 16; pctx.strokeStyle = '#5eead4'; pctx.lineWidth = 2; pctx.beginPath(); pctx.moveTo(0, gy); pctx.lineTo(w, gy); pctx.stroke();
+  var old = ctx; ctx = pctx;
+  try {
+    var cycle = tt % 7, hx = w * .52, hy = gy, grabY = 28;
+    if (cycle > 2.2) { hy = gy - Math.min(46, (cycle - 2.2) * 22); grabY = 26 + (hy - gy) * .08; }
+    if (cycle > 2.2) { pctx.globalCompositeOperation = 'lighter'; drawBeam(hx, grabY, hy, tt); pctx.globalCompositeOperation = 'source-over'; }
+    drawHuman(hx, hy, { st: cycle > 2.2 ? 'beam' : 'walk', ph: 1.2 }, tt);
+    drawHuman(w * .22, gy, { st: 'walk', ph: 3.4 }, tt);
+    drawAlien(hx, grabY, { k: 'grab', ph: tt, st: cycle > 2.2 ? 'beam' : 'seek' }, tt);
+    drawShip(w * .18 + Math.sin(tt) * 10, 46 + Math.sin(tt * .8) * 6, 1, tt, 80, 1.15);
+  } finally { ctx = old; }
 }
 function drawRadar(tt, cam) {
   var y0 = 2, h = RADAR - 6, s = LW / WW;
@@ -868,7 +953,7 @@ function frame(now) {
   if (intro && !paused) introStep(dt);
   if (!paused) fx(dt);
   if (window.__bot && g && running) botStep();
-  draw(now);
+  draw(now); drawPreview(now);
 }
 
 /* ---------------- input: one finger drag (relative), keyboard ---------------- */
@@ -1190,8 +1275,8 @@ if (/[?&]nobadge=1/.test(location.search)) document.querySelectorAll('.testbadge
 
 </script>
 <script src="https://stop60.no/assets/wisdom.js?v=2" defer></script>
-<script>addEventListener("load",function(){window.StopWisdom&&StopWisdom.show({after:document.getElementById("mNew")})});</script>
-<script src="/assets/s60-back.js?v=2" data-game="redning" data-pos="tl" data-dx="116" data-compact="1" data-end="after:#oAgain|in:#pause .card|in:#menu .card" defer></script>
+<script>addEventListener("load",function(){window.StopWisdom&&StopWisdom.show({after:document.querySelector(".startSub")||document.getElementById("mNew")})});</script>
+<script src="/assets/s60-back.js?v=2" data-game="redning" data-pos="tl" data-dx="116" data-compact="1" data-corner="0" data-end="after:#oAgain|in:#pause .card|in:#menu .card" defer></script>
 <script src="/assets/s60-cameo.js?v=3" data-game="redning" data-need="#hud" data-block=".ov,#introTap" data-ls="redning_prefs_v1:mute" data-top="60" defer></script>
 </body>
 </html>
